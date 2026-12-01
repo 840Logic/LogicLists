@@ -1,6 +1,6 @@
-# dotfoil-lists
+# 840Logic-lists
 
-Detection lists used by the Dotfoil sweep tools (Remote Access Sweep, Unwanted Browser Sweep, Network Leftover Sweep).
+Detection lists used by the 840Logic sweep tools (Remote Access Sweep, Unwanted Browser Sweep, Network Leftover Sweep).
 The tools themselves live in a private repository; this repository only holds the lists, so kits can fetch updates without a token.
 
 | File | What it lists |
