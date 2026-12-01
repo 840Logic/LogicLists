@@ -12,7 +12,7 @@ The format and pattern rules are written at the top of each file.
 
 ## How kits trust a release
 
-Kits only accept a release whose `manifest.txt` is signed by the Dotfoil list key, and whose files match the SHA-256 values in that manifest.
+Kits only accept a release whose `manifest.txt` is signed by the 840Logic list key, and whose files match the SHA-256 values in that manifest.
 The public half of the key is in `keys/`. The private half is kept offline and is never stored in any repository.
 A kit also refuses a release with a lower version number than the lists it already has.
 
