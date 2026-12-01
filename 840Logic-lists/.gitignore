@@ -1,0 +1,12 @@
+# private signing keys never belong in a repository
+*.key
+*.key.bak
+*private*.pem
+
+# build output of tools/sign-lists.sh (uploaded to GitHub Releases, not committed)
+release/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

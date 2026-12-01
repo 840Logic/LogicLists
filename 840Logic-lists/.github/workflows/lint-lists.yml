@@ -1,0 +1,18 @@
+name: Lint lists
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# public repo: this workflow only needs to read the code
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint every list
+        run: bash tools/lint-lists.sh lists
