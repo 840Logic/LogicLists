@@ -1,0 +1,80 @@
+# pup-browsers.txt - shared browser list for Remove-PupBrowsers.ps1 (Windows) and
+# remove-pupbrowsers-mac.sh (macOS). Lives in the kit's Lists folder; both tools find it there.
+#
+# One browser per line:   Name|pattern
+#   - Name is what the report shows and what the exclude / approve prompts match.
+#   - pattern is matched, ignoring case, against service names, task names, program paths,
+#     installed-product names and publishers, app names, bundle IDs, folder names under
+#     Program Files / ProgramData / each user's AppData, and (for the leftover sweep) file,
+#     folder and registry names.
+#
+# PREFIXES (can be combined, any order):
+#   review:   GREYWARE. Found and listed as "ask the customer", never removed - unless the
+#             technician approves it by name for that run (launcher asks; -ApproveReview / --approve-review).
+#   win:      Windows only.        mac:      macOS only.
+#   No prefix = standalone unwanted browser: removed after the technician types REMOVE.
+#
+# PATTERN RULES (both PowerShell and macOS grep must understand it):
+#   allowed:   plain text      a|b  (either)      x?  (optional character)      \.  (literal dot)
+#              (^|[^a-z])word  (word must not be glued to letters before it)
+#              word([^a-z]|$)  (word must not be glued to letters after it)
+#              [\\/]name[\\/]  (a folder called exactly "name" inside a path)
+#   NOT allowed:   \b   \d   \w   \s   (?i)   lookaheads   anything else exotic
+#
+#   USE DISTINCTIVE TEXT ONLY. Browser names are ordinary words. A bare "shift", "wave", "pulse"
+#   or "ace" matches half of Windows (shift_jis, Wavelet, Impulse, Space...) and everything that
+#   matches a no-prefix line is offered for removal. Use the full product name, the publisher,
+#   or a folder path such as [\\/]shift[\\/]chromium[\\/]. Guard short names with (^|[^a-z]).
+#
+# After editing this file, run the self-test and a report-only scan before using it on a job.
+#
+# Where each entry comes from:
+#   [IOC]  = folder / task / publisher names taken from a vendor write-up or sandbox report
+#   [NAME] = product name only; tighten it the first time you see one on a bench machine
+
+# ---------------------------------------------------------------------------
+# Standalone unwanted browsers - REMOVED
+# ---------------------------------------------------------------------------
+# [IOC] Wavesor Software folders, WaveBrowser shortcuts and registry keys
+Wave Browser|wavebrowser|wave ?browser|wavesor
+# [IOC] %LOCALAPPDATA%\Shift\chromium\shift.exe, unins000.exe, publisher "Shift Technologies Inc."
+#       Shift is also sold as a paid product. If the customer bought it on purpose, exclude it.
+Shift|shift ?browser|shift technologies|[\\/]shift[\\/]chromium[\\/]|[\\/]shift[\\/]unins000|shift_pwa_launcher|tryshift
+mac:Shift|^shift\.app
+# [IOC] %LOCALAPPDATA%\OneStart.ai, HKCU\Software\OneStart.ai
+OneStart|(^|[^a-z])onestart
+# [IOC] %LOCALAPPDATA%\OneLaunch\<version>\chromium, OneLaunch*Task scheduled tasks
+OneLaunch|(^|[^a-z])onelaunch
+# [IOC] %LOCALAPPDATA%\EPISoftware\EpiBrowser, startup entry "Epistart"
+Epibrowser|(^|[^a-z])epi ?browser|episoftware|epistart
+# [IOC] %LOCALAPPDATA%\PulseSoftware\PulseBrowser
+Pulse Browser|(^|[^a-z])pulse ?browser|pulsesoftware
+# [IOC] %LOCALAPPDATA%\AceLauncher\User Data, components AceLauncher / AceLauncherDock / Ace Browser Shield
+Ace Browser|(^|[^a-z])ace ?browser|(^|[^a-z])ace ?ai ?browser|(^|[^a-z])acelauncher|[\\/]ace[\\/]user data
+# [IOC] AdaptBrowser folders in the user profile
+AdaptBrowser|adapt ?browser
+# [NAME]
+OneBrowser|(^|[^a-z])onebrowser
+Universal Browser Solutions|universal ?browser ?solutions
+Artificius Browser|artificius
+Chromstera|chromstera
+Chromnius|chromnius
+ClearBrowser|clearbrowser|clearbar
+WebNavigator Browser|web ?navigator ?browser
+WebDiscover Browser|web ?discover ?browser
+# [NAME] Malwarebytes PUP.Optional.BlazerBrowser - Chromium fork, fake-download-button vector. No IOCs
+#        published; tighten with the real folder/task names on first sighting. The 'r' is required so
+#        this does NOT match the separate "Blaze" / BlazeMedia browser; add a Blaze line if you need it.
+Blazer|blazerbrowser|blazer ?browser|(^|[^a-z])blazer([^a-z]|$)
+
+# ---------------------------------------------------------------------------
+# Greyware - REVIEW (listed, never removed unless approved for the run)
+# These arrive as an opt-out checkbox inside another installer and set themselves as default.
+# ---------------------------------------------------------------------------
+review:Avast Secure Browser|avast ?secure ?browser|avastbrowser|avast software[\\/]browser
+review:AVG Secure Browser|avg ?secure ?browser|avgbrowser|[\\/]avg[\\/]browser
+review:Avira Secure Browser|avira ?secure ?browser|avirabrowser|[\\/]avira[\\/]browser|avira ?scout
+review:CCleaner Browser|ccleaner ?browser
+review:Norton Private Browser|norton ?private ?browser|norton ?secure ?browser|nortonbrowser|[\\/]norton[\\/]browser
+# Some customers install this one on purpose for the mining gimmick.
+review:CryptoTab Browser|cryptotab

@@ -1,0 +1,68 @@
+# remote-tools.txt - shared tool list for Remove-RemoteAccess.ps1 (Windows) and
+# remove-remoteaccess-mac.sh (macOS). Lives in the kit's Lists folder; both tools find it there.
+#
+# One tool per line:   Name|pattern
+#   - Name is what the report shows and what the exclude option matches.
+#   - pattern is matched, ignoring case, against service names, program paths, app names,
+#     bundle IDs, installer receipts and (for the leftover sweep) file, folder and registry names.
+#   - Lines starting with  win:  or  mac:  apply to that platform only.
+#   - Lines starting with  #  are comments.
+#
+# PATTERN RULES (both PowerShell and macOS grep must understand it):
+#   allowed:   plain text      a|b  (either)      x?  (optional character)      \.  (literal dot)
+#              (^|[^a-z])word  (word must not be glued to letters before it)
+#              word([^a-z]|$)  (word must not be glued to letters after it)
+#   NOT allowed:   \b   \d   \w   \s   (?i)   lookaheads   anything else exotic
+#   Use distinctive text only. A short or common word will match unrelated software,
+#   and everything that matches is offered for removal.
+#
+# Datto RMM, Datto EDR and Kaseya are deliberately NOT listed: they are our own tools.
+# After editing this file, run the self-test and a report-only scan before using it on a job.
+
+AnyDesk|anydesk
+ScreenConnect|screenconnect|connectwise ?control|connectwisecontrol
+TeamViewer|teamviewer
+UltraViewer|ultraviewer
+Splashtop|splashtop
+LogMeIn / GoTo|logmein|gotoassist|goto ?resolve|gotomypc
+RustDesk|rustdesk
+Atera|atera ?agent|(^|[^a-z])atera([^a-z]|$)
+NinjaOne|ninjarmm|ninjaone
+N-able|(^|[^a-z])n-able|solarwinds ?msp|take ?control ?agent|basupsrvc|advanced monitoring agent|mspanywhere|beanywhere
+Syncro|syncromsp|(^|[^a-z])syncro([^a-z]|$)|kabuto
+Action1|action1
+win:Level|\\level\\level[^\\]*\.exe
+Tactical RMM|tacticalrmm|tacticalagent
+MeshCentral|meshagent|mesh agent|meshcentral
+Zoho Assist|zoho ?assist|zohoassist|zohours
+ManageEngine|manageengine|uems_agent|desktopcentral
+RemotePC|remotepc
+Supremo|supremo
+AeroAdmin|aeroadmin
+Ammyy|ammyy
+DWService|dwagent|dwservice
+Remote Utilities|remote ?utilities|rutserv|rfusclient
+NetSupport|netsupport
+Radmin|(^|[^a-z])radmin
+VNC|tightvnc|ultravnc|realvnc|tigervnc|winvnc|vncserver|vnc ?viewer|osxvnc|vine ?server
+Chrome Remote Desktop|chrome ?remote ?desktop|chromoting|remoting_host
+Getscreen|getscreen
+HopToDesk|hoptodesk
+Iperius Remote|iperius ?remote
+ISL Online|isl ?online|isl ?light|islalwayson
+BeyondTrust / Bomgar|bomgar|beyondtrust
+Pulseway|pulseway|pcmonitorsrv
+SimpleHelp|simplehelp|jwrapper
+FleetDeck|fleetdeck
+OptimumDesk|optimumdesk|(^|[^a-z])odservice|easeeremote|(^|[^a-z])odmem([^a-z]|$)|(^|[^a-z])odhook
+Tiflux|tiflux
+ITarian / Comodo RMM|(^|[^a-z])itarian|comodo ?one|itsmservice
+LiteManager|litemanager|(^|[^a-z])romserver
+AweSun / Sunlogin|awesun|sunlogin
+ToDesk|(^|[^a-z])todesk
+DameWare|dameware
+ConnectWise Automate|labtech|(^|[^a-z])ltsvc|(^|[^a-z])ltservice|connectwise ?automate
+PDQ Connect|pdq ?connect
+Jump Desktop|jump ?desktop|jumpdesktop
+NoMachine|nomachine|nxserver|nxnode
+Parsec|parsecd|parsec\.app|[\\/]parsec[\\/]
